@@ -95,8 +95,8 @@
   const startIntro = () => {
     buildIntro('suave');
     if (calm) { intro.progress(1); paint(); return; }
-    gsap.from(tlEl, { y: 140, opacity: 0, duration: 1.2, ease: 'suave' });
-    gsap.from('.nav', { y: -90, duration: 1.2, ease: 'suave', delay: .2 });
+    gsap.from(tlEl, { y: 140, opacity: 0, duration: 1.2, ease: 'suave', clearProps: 'all' });
+    gsap.from('.nav', { y: -90, duration: 1.2, ease: 'suave', delay: .2, clearProps: 'all' });
     intro.play(0);
   };
   Promise.race([
@@ -244,6 +244,7 @@
   if (!calm) gsap.ticker.add(frame);
   new ResizeObserver(measure).observe(document.body);
   addEventListener('resize', measure);
+  addEventListener('resize', () => { const on = $('.nav [aria-current]'); mark(on ? on.hash.slice(1) : 'inicio'); });
   addEventListener('load', measure);
 
   // En el tramo horizontal, enfocar con teclado lleva la pieza a la vista
