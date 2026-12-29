@@ -160,7 +160,7 @@
       center: ['inset(46% 30% 46% 30% round 60px)', 'inset(0% 0% 0% 0% round 32px)'],
       iris: ['circle(0% at 50% 50%)', 'circle(75% at 50% 50%)']
     };
-    $$('.reel .piece').forEach(p => {
+    $$('[data-from]').forEach(p => {
       const [a, b] = MASK[p.dataset.from];
       reveal(p, gsap.timeline({ paused: true })
         .fromTo($('.frame', p), { clipPath: a }, { clipPath: b, duration: 1.5, ease: 'suave', clearProps: 'clipPath' })
@@ -169,7 +169,7 @@
 
     const logos = $('.logos');
     reveal(logos, gsap.timeline({ paused: true })
-      .from($$('.frame', logos), { scale: 0, rotation: i => [-40, 25, 40][i], duration: 1.5, ease: 'elastic.out(1,0.6)', stagger: .13 })
+      .from($$('.frame', logos), { scale: 0, rotation: i => [-40, 25, -25, 40][i], duration: 1.5, ease: 'elastic.out(1,0.6)', stagger: .13 })
       .from($$('.cap', logos), { y: 20, opacity: 0, duration: .8, ease: 'suave', stagger: .13 }, .4));
   }
 
@@ -232,7 +232,7 @@
       const [y, h] = M.tilts[i];
       const p = clamp((vh - (y - sy)) / Math.min(vh * .95, h + vh * .2));
       const e = 1 - Math.pow(1 - p, 2);
-      el.firstElementChild.style.transform = e < 1 ? `rotateX(${(1 - e) * 52}deg) rotateZ(${(1 - e) * (i ? 7 : -7)}deg) scale(${.78 + e * .22})` : '';
+      el.firstElementChild.style.transform = e < 1 ? `rotateX(${(1 - e) * 52}deg) rotateZ(${(1 - e) * (i % 2 ? 7 : -7)}deg) scale(${.78 + e * .22})` : '';
     });
     if (travel) {
       const lag = Math.max(-5, Math.min(5, (scrollY - sy) * .012));
@@ -287,7 +287,7 @@
   }));
 
   /* ---------- Visor ---------- */
-  const TINT = { nivea: '#c4d8ff', lays: '#ffe594', starbucks: '#c5ebcf', iphone: '#bbe0ff', spotify: '#bdeed3', it: '#bbe0ff', gta: '#ffc8da', astronauta: '#bbe0ff', cinema: '#ffc8da', estatua: '#bdeed3', cat: '#ffceae', viaje: '#bdeed3', pizzas: '#ffe594', palm: '#bdeed3', anticipate: '#d8cbff', riceball: '#bdeed3' };
+  const TINT = { nivea: '#c4d8ff', lays: '#ffe594', starbucks: '#c5ebcf', iphone: '#bbe0ff', spotify: '#bdeed3', it: '#bbe0ff', gta: '#ffc8da', astronauta: '#bbe0ff', cinema: '#ffc8da', estatua: '#bdeed3', cat: '#ffceae', viaje: '#bdeed3', pizzas: '#ffe594', palm: '#bdeed3', anticipate: '#d8cbff', riceball: '#bdeed3', uber: '#bbe0ff', planet: '#d8cbff', rivas: '#ffe594' };
   const list = $$('.chapter .piece').map(a => ({ id: a.dataset.id, href: a.getAttribute('href'), title: $('strong', a).textContent }));
   const viewer = $('.viewer'), vid = $('video', viewer);
   let at = 0;

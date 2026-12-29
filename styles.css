@@ -110,7 +110,7 @@ h2[data-title]{font-size:clamp(3.750rem,12vw,11.500rem)}
 /* Interfaz: ventanas que se ponen de pie */
 .tilts{display:grid;gap:clamp(56px,8vw,130px)}
 .tilt{perspective:1300px;width:min(100%,1040px)}
-.tilt:last-child{justify-self:end}
+.tilt:nth-child(even){justify-self:end}
 .tilt .piece{transform-origin:50% 100%}
 .tilt .frame{box-shadow:0 50px 70px -40px rgb(20 50 100/.5)}
 
@@ -130,10 +130,13 @@ h2[data-title]{font-size:clamp(3.750rem,12vw,11.500rem)}
 .scrolly .pin{position:sticky;top:0;height:100svh;overflow:clip}
 
 /* Logos */
-.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,52px)}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.200vw,36px)}
 .logos .frame{aspect-ratio:1;border-radius:24%/24%}
 .logos video{scale:1.250}
 .logos .cap{text-align:center}
+
+/* Edición: un solo vídeo que cabe entero en pantalla */
+#edicion .piece{width:min(100%,max(20rem,calc((100svh - 200px)*16/9)));margin-inline:auto}
 
 /* Contacto */
 .end .field{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;gap:26px;padding-bottom:36px}
@@ -180,7 +183,7 @@ h2[data-title]{font-size:clamp(3.750rem,12vw,11.500rem)}
   .pin{display:block;min-height:0;padding:96px var(--pad) 90px;overflow:visible}
   .track{display:grid;width:auto;padding:0;gap:36px}
   .track .piece{width:100%}
-  .logos{gap:12px}.logos .cap strong{font-size:1.125rem}
+  .logos{grid-template-columns:1fr 1fr;gap:28px 16px}.logos .cap strong{font-size:1.375rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}.stack li{position:static}}
 /* Portátiles con poca altura: todo el primer plano, línea de tiempo incluida, cabe sin scroll */
