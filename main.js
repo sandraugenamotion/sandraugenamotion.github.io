@@ -288,7 +288,7 @@
   }));
 
   /* ---------- Visor ---------- */
-  const TINT = { nivea: '#c4d8ff', lays: '#ffe594', starbucks: '#c5ebcf', iphone: '#bbe0ff', spotify: '#bdeed3', it: '#bbe0ff', gta: '#ffc8da', astronauta: '#bbe0ff', cinema: '#ffc8da', estatua: '#bdeed3', cat: '#ffceae', viaje: '#bdeed3', pizzas: '#ffe594', palm: '#bdeed3', anticipate: '#d8cbff', riceball: '#bdeed3', uber: '#bbe0ff', planet: '#d8cbff', rivas: '#ffe594' };
+  const TINT = { nivea: '#c4d8ff', lays: '#ffe594', starbucks: '#c5ebcf', iphone: '#bbe0ff', spotify: '#bdeed3', it: '#bbe0ff', gta: '#ffc8da', astronauta: '#bbe0ff', cinema: '#ffc8da', estatua: '#bdeed3', cat: '#ffceae', viaje: '#bdeed3', pizzas: '#ffe594', palm: '#bdeed3', anticipate: '#d8cbff', riceball: '#bdeed3', rumbo: '#ffceae', planet: '#d8cbff', rivas: '#ffe594' };
   const list = $$('.chapter .piece').map(a => ({ id: a.dataset.id, href: a.getAttribute('href'), title: $('strong', a).textContent }));
   const viewer = $('.viewer'), vid = $('video', viewer);
   let at = 0;
