@@ -38,6 +38,7 @@
   <a class="only-l" href="#ilustracion" data-spy>Ilustración</a>
   <a class="only-l" href="#logos" data-spy>Logos</a>
   <a class="only-l" href="#edicion" data-spy>Edición</a>
+  <a class="only-l" href="#plugins" data-spy>Plugins</a>
   <a href="#contacto" data-spy>Contacto</a>
 </nav>
 
@@ -148,7 +149,49 @@
   </div>
 </section>
 
-<section class="chapter end" id="contacto" style="--prev:var(--butter);--field:var(--lila)">
+<section class="chapter" id="plugins" style="--prev:var(--butter);--field:var(--sky)">
+  <div class="field">
+    <div class="head"><h2 data-title>Plugins</h2><p>Dos paneles míos para After Effects, con código hecho con ayuda de IA. Pruébalos aquí.</p></div>
+    <div class="tools">
+      <article class="tool" id="demo-curvas" style="--accent:var(--mint)">
+        <div class="tool-demo">
+          <svg class="graph" viewBox="0 -40 400 340" role="group" aria-label="Editor de curva">
+            <path class="g-grid" d="M40 60H360M40 200H360M40 60V200M120 60V200M200 60V200M280 60V200M360 60V200"/>
+            <path class="g-fill"/><path class="g-arm" data-arm="0"/><path class="g-arm" data-arm="1"/><path class="g-line"/>
+            <g class="g-dot" data-dot="0" tabindex="0" role="button" aria-label="Punto de salida: muévelo con las flechas"><circle class="hit" r="26"/><circle r="10"/></g>
+            <g class="g-dot" data-dot="1" tabindex="0" role="button" aria-label="Punto de llegada: muévelo con las flechas"><circle class="hit" r="26"/><circle r="10"/></g>
+          </svg>
+          <div class="race" aria-hidden="true"><span>Lineal</span><i><b></b></i><span>Curva</span><i><b></b></i></div>
+        </div>
+        <div class="chips" role="group" aria-label="Curvas de ejemplo">
+          <button type="button" data-c="0.65,0,0.35,1" aria-pressed="false">Suave</button>
+          <button type="button" data-c="0.16,1,0.3,1" aria-pressed="false">SaaS</button>
+          <button type="button" data-c="0.7,0,0.84,0" aria-pressed="false">Lanzar</button>
+          <button type="button" data-c="0.34,1.56,0.64,1" aria-pressed="true">Rebote</button>
+        </div>
+        <div class="cap"><strong>Curvas</strong><span>Dibuja el ritmo de tus fotogramas clave. Arrastra los puntos.</span></div>
+        <p class="actions"><a class="btn solid" href="plugins/Curvas.zip" download>Descargar beta</a></p>
+      </article>
+      <article class="tool" id="demo-scramble" style="--accent:var(--pink)">
+        <div class="tool-demo">
+          <p class="s-text" aria-hidden="true"></p>
+          <input class="s-range" type="range" min="0" max="1000" value="500" aria-label="Progreso del efecto">
+          <label class="s-own"><span>Tu texto</span><input type="text" maxlength="14" value="Motion design" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="chips" role="group" aria-label="Caracteres">
+          <button type="button" data-l="ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&amp;*" aria-pressed="true">Mezcla</button>
+          <button type="button" data-l="0123456789" aria-pressed="false">Números</button>
+          <button type="button" data-l="!#$%&amp;*+-/&lt;=&gt;?@[]{}~" aria-pressed="false">Símbolos</button>
+          <button type="button" data-l="01" aria-pressed="false">Binario</button>
+        </div>
+        <div class="cap"><strong>Scramble</strong><span>Revuelve un texto y lo descifra letra a letra. Escribe el tuyo.</span></div>
+        <p class="actions"><a class="btn solid" href="plugins/Scramble.zip" download>Descargar beta</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter end" id="contacto" style="--prev:var(--sky);--field:var(--lila)">
   <div class="field">
     <h2 data-title class="jump">Busco estudio</h2>
     <p class="lead">Si tu equipo necesita una motion designer, escríbeme.</p>
@@ -174,5 +217,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/CustomEase.min.js"></script>
 <script src="main.js"></script>
+<script src="plugins.js"></script>
 </body>
 </html>
