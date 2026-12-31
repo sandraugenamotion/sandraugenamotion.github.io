@@ -236,3 +236,15 @@ h2[data-title]{font-size:clamp(3.750rem,12vw,11.500rem)}
   .tools{grid-template-columns:1fr}
   .s-text{font-size:min(6.200vw,2rem)}
 }
+
+/* Texto SaaS: ocupa todo el ancho */
+.tool-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:clamp(18px,2.200vw,36px)}
+.tool-side{display:flex;flex-direction:column;gap:16px;min-width:0;padding:8px 0 4px}
+.t-text{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;font-weight:600;font-size:clamp(1.750rem,4.400vw,4.250rem);line-height:1.15;letter-spacing:-.02em;text-align:center;overflow:hidden;position:relative}
+.t-box{position:relative;display:inline-block;padding:.32em .5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.t-box::before{content:"";position:absolute;inset:0;border-radius:.42em;background:var(--violet);transform:scale(var(--box,0))}
+.t-box>span{position:relative;display:inline-block;white-space:pre}
+.t-box.clip>span{overflow:hidden;overflow:clip;vertical-align:bottom}
+.t-box i{display:inline-block;font-style:normal}
+@media (max-width:900px){.tool-wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.t-text{font-size:min(9vw,2.500rem)}.tool-wide .tool-demo{height:300px}}

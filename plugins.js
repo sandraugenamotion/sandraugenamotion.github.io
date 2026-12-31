@@ -131,4 +131,120 @@
       draw(Math.floor(t / 66));
     });
   }
+
+  /* ---------- Texto SaaS ---------- */
+  const saas = document.querySelector('#demo-saas');
+  if (saas) {
+    // Los mismos estilos y funciones que usa el plugin
+    var ESTILOS = [
+        { nombre: "Subir",    y: 0.8, opacidad: 0 },
+        { nombre: "Blur",     y: 0.25, opacidad: 0, desenfoque: 0.4 },
+        { nombre: "Pop",      escala: 0, opacidad: 0, ritmo: 1 },
+        { nombre: "Máscara",  y: 1.4, mascara: true },
+        { nombre: "Deslizar", x: -1, opacidad: 0, desenfoque: 0.2 },
+        { nombre: "Zoom",     escala: 220, opacidad: 0, desenfoque: 0.25 },
+        { nombre: "Girar",    y: 0.7, giro: -35, opacidad: 0, ritmo: 1 },
+        { nombre: "Abrir",    espacio: 60, opacidad: 0, desenfoque: 0.15 },
+        { nombre: "Escribir", tipo: "escribir" },
+        { nombre: "Contador", tipo: "contador" },
+        { nombre: "Brillo",   tipo: "brillo" },
+        { nombre: "Caja",     tipo: "caja" }
+    ];
+    function curvaRitmo(t, ritmo) {
+        if (t <= 0) { return 0; }
+        if (t >= 1) { return 1; }
+        if (ritmo === 1) { var u = t - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; }
+        if (ritmo === 2) { return 1 - Math.exp(-6 * t) * Math.cos(12 * t) * (1 - t); }
+        return (1 - Math.pow(2, -10 * t)) / (1 - Math.pow(2, -10));
+    }
+    // Cuánto le falta a cada letra para llegar a su sitio (100 = todo, 0 = colocada)
+    function cantidad(i, n, p, escalon, ritmo) {
+        var dura = 1 / (1 + escalon * (n - 1));
+        return 100 * (1 - curvaRitmo((p - (i - 1) * escalon * dura) / dura, ritmo));
+    }
+    function escribir(txt, p, t) {
+        if (p <= 0) { return ""; }
+        var k = Math.min(txt.length, Math.ceil(p * txt.length - 0.0001));
+        var visible = k < txt.length || Math.floor(t * 2) % 2 === 0;
+        return txt.substr(0, k) + (visible ? "|" : "");
+    }
+    function contar(txt, p) {
+        var m = txt.match(/\d[\d.,]*/);
+        if (!m) { return txt; }
+        var bruto = m[0].replace(/[.,]+$/, ""), partes = bruto.split(/[.,]/), dec = 0, sepDec = "", sepMil = "";
+        var ultimo = partes[partes.length - 1];
+        var seps = bruto.replace(/\d/g, "");
+        if (partes.length > 1) {
+            var ult = seps.charAt(seps.length - 1);
+            if (ultimo.length === 3 && (seps.length === 1 || ult === seps.charAt(0))) { sepMil = ult; }
+            else {
+                dec = ultimo.length;
+                sepDec = ult;
+                if (seps.length > 1) { sepMil = seps.charAt(0); }
+            }
+        }
+        var objetivo = parseFloat(dec ? partes.slice(0, -1).join("") + "." + ultimo : partes.join(""));
+        var ahora = (objetivo * p).toFixed(dec).split(".");
+        if (sepMil) {
+            for (var i = ahora[0].length - 3; i > 0; i -= 3) {
+                ahora[0] = ahora[0].substr(0, i) + sepMil + ahora[0].substr(i);
+            }
+        }
+        return txt.replace(bruto, ahora[0] + (dec ? sepDec + ahora[1] : ""));
+    }
+    function destello(i, n, p) {
+        var d = (n > 1 ? (i - 1) / (n - 1) : 0.5) - (p * 1.8 - 0.4);
+        return p <= 0 || p >= 1 ? 0 : 100 * Math.exp(-d * d / 0.02);
+    }
+
+    const out = saas.querySelector('.t-text'), own = saas.querySelector('.s-own input');
+    const [chE, chU] = ['estilo', 'unidad'].map(g => [...saas.querySelectorAll(`[data-g=${g}] button`)]);
+    let e = ESTILOS[0], unidad = 1, start = 0, box, units = [], letters = [];
+    const text = () => {
+      const t = own.value.trim() || 'Lanza tu app hoy';
+      return e.tipo === 'contador' && !/\d/.test(t) ? '+12.500 leads' : t;
+    };
+    // Palabras que no se parten; dentro, una pieza por letra o por palabra
+    const build = () => {
+      units = []; letters = [];
+      box = document.createElement('span');
+      box.className = 't-box' + (e.mascara ? ' clip' : '');
+      const solo = e.tipo === 'escribir' || e.tipo === 'contador';
+      if (!solo) text().split(/\s+/).forEach((w, i) => {
+        if (i) box.append(' ');
+        const word = document.createElement('span');
+        const parts = unidad === 0 || e.tipo === 'brillo' || e.espacio ? [...w] : [w];
+        parts.forEach(c => { const u = document.createElement('i'); u.textContent = c; word.append(u); letters.push(u); });
+        box.append(word);
+        units.push(...(unidad === 0 ? word.children : [word]));
+      });
+      out.replaceChildren(box);
+      start = 0;
+    };
+    const paint = (p, t) => {
+      if (e.tipo === 'escribir') { box.textContent = escribir(text(), p, t / 1000) || ' '; return; }
+      if (e.tipo === 'contador') { box.textContent = contar(text(), curvaRitmo(p, 0)); return; }
+      if (e.tipo === 'brillo') {
+        letters.forEach((l, i) => { l.style.color = `color-mix(in srgb,var(--accent) ${destello(i + 1, letters.length, p)}%,#fff)`; });
+        return;
+      }
+      if (e.tipo === 'caja') { box.style.setProperty('--box', curvaRitmo(p, 1)); return; }
+      units.forEach((u, i) => {
+        const a = cantidad(i + 1, units.length, p, .2, e.ritmo || 0) / 100;
+        const el = e.mascara && unidad === 1 ? u.firstChild : u, s = el.style;
+        s.transform = `translate(${(e.x || 0) * a}em,${(e.y || 0) * a}em) rotate(${(e.giro || 0) * a}deg) scale(${e.escala === undefined ? 1 : Math.max(0, 1 + (e.escala / 100 - 1) * a)})`;
+        s.opacity = e.opacidad === undefined ? 1 : clamp(1 - a, 0, 1);
+        s.filter = e.desenfoque && a > .002 ? `blur(${e.desenfoque * a}em)` : '';
+        if (e.espacio) s.letterSpacing = e.espacio / 100 * a + 'em';
+      });
+    };
+    const refresh = () => { build(); paint(calm ? 1 : 0, 0); };
+    chE.forEach(b => b.addEventListener('click', () => { e = ESTILOS[b.dataset.e]; press(chE, b); refresh(); }));
+    chU.forEach(b => b.addEventListener('click', () => { unidad = +b.dataset.u; press(chU, b); refresh(); }));
+    own.addEventListener('input', refresh);
+    build();
+    paint(1, 0);
+    // 0,3 s de espera, 1,4 s de animación y 1,5 s para leerlo
+    if (!calm) loop(saas, t => { start = start || t; paint(clamp(((t - start) % 3200 - 300) / 1400, 0, 1), t); });
+  }
 })();
